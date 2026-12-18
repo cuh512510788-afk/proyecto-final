@@ -1,0 +1,12 @@
+flowchart LR
+    A[Planeación: Issues y Backlog] --> B[Desarrollo: Ramas y Commits]
+    B --> C[Integración: Pull Request]
+    C --> D[Build y Pruebas: mvn clean verify]
+    D --> E{¿Pasan pruebas?}
+    E -- No --> F[Bloqueo de Liberación]
+    F --> B
+    E -- Sí --> G[Calidad y Seguridad]
+    G --> H[Release / Tag v1.0.0 + JAR]
+    H --> I[Despliegue en Entorno de Prueba]
+    I --> J[Operación y Retroalimentación]
+    I -.-> K[Rollback controlado]
