@@ -75,7 +75,7 @@ public class RepositorioCobrosArchivo implements RepositorioCobros {
                 if (linea.isEmpty() || linea.startsWith("#")) {
                     continue;
                 }
-                String[] partes = linea.split("\|", -1);
+                String[] partes = linea.split("\\|", -1);
                 if (partes.length < 7) {
                     continue;
                 }
@@ -90,6 +90,12 @@ public class RepositorioCobrosArchivo implements RepositorioCobros {
                             partes[1], partes[2], new BigDecimal(partes[4]), partes[3], LocalDate.parse(partes[5])));
                     default -> { }
                 }
+            }
+            for (Abono abono : abonos) {
+                deudas.stream()
+                        .filter(deuda -> deuda.getId().equals(abono.getDeudaId()))
+                        .findFirst()
+                        .ifPresent(deuda -> deuda.restaurarAbono(abono));
             }
         } catch (IOException e) {
             throw new IllegalStateException("Error al leer archivo de datos: " + rutaArchivo, e);

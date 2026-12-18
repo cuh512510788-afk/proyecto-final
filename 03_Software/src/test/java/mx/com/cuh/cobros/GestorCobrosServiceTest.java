@@ -48,4 +48,30 @@ class GestorCobrosServiceTest {
         assertThrows(IllegalArgumentException.class, () ->
                 servicio.registrarAbono("A-01", "C-01", new BigDecimal("700.00"), "Excedente"));
     }
+
+    @Test
+    void debeRechazarAbonoDuplicado() {
+        Path archivoPrueba = tempDir.resolve("cobros_duplicado.csv");
+        GestorCobrosService servicio = new GestorCobrosService(new RepositorioCobrosArchivo(archivoPrueba));
+        servicio.registrarDeudor("D-01", "Luis Soto");
+        servicio.registrarDeuda("C-01", "D-01", "Servicio", new BigDecimal("500.00"));
+        servicio.registrarAbono("A-01", "C-01", new BigDecimal("100.00"), "Primer pago");
+
+        assertThrows(IllegalArgumentException.class, () ->
+                servicio.registrarAbono("A-01", "C-01", new BigDecimal("50.00"), "Pago duplicado"));
+    }
+
+    @Test
+    void debeCargarLosAbonosAsociadosAUnaDeuda() {
+        Path archivoPrueba = tempDir.resolve("cobros_cargados.csv");
+        GestorCobrosService servicio = new GestorCobrosService(new RepositorioCobrosArchivo(archivoPrueba));
+        servicio.registrarDeudor("D-01", "Maria Lopez");
+        servicio.registrarDeuda("C-01", "D-01", "Curso", new BigDecimal("300.00"));
+        servicio.registrarAbono("A-01", "C-01", new BigDecimal("120.00"), "Primer pago");
+
+        GestorCobrosService recargado = new GestorCobrosService(new RepositorioCobrosArchivo(archivoPrueba));
+        Deuda deuda = recargado.buscarDeudaPorId("C-01").orElseThrow();
+        assertEquals(new BigDecimal("180.00"), deuda.getSaldoPendiente());
+        assertEquals(1, deuda.getAbonos().size());
+    }
 }

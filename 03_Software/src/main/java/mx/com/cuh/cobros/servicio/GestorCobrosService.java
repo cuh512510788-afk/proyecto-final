@@ -54,6 +54,9 @@ public class GestorCobrosService {
     public Abono registrarAbono(String abonoId, String deudaId, BigDecimal monto, String nota) {
         Deuda deuda = buscarDeudaPorId(deudaId)
                 .orElseThrow(() -> new IllegalArgumentException("No existe la deuda con ID: " + deudaId));
+        if (abonos.stream().anyMatch(a -> a.getId().equals(abonoId == null ? "" : abonoId.trim()))) {
+            throw new IllegalArgumentException("Ya existe un abono con el ID: " + abonoId);
+        }
         Abono abono = new Abono(abonoId, deudaId, monto, nota, LocalDate.now());
         deuda.aplicarAbono(abono);
         abonos.add(abono);

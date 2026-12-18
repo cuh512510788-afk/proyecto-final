@@ -1,6 +1,7 @@
 package mx.com.cuh.cobros.dominio;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 
 public class Abono {
@@ -22,7 +23,7 @@ public class Abono {
         }
         this.id = id.trim();
         this.deudaId = deudaId.trim();
-        this.monto = monto;
+        this.monto = monto.setScale(2, RoundingMode.HALF_UP);
         this.nota = (nota == null || nota.isBlank()) ? "Abono registrado" : nota.trim();
         this.fecha = (fecha == null) ? LocalDate.now() : fecha;
     }
