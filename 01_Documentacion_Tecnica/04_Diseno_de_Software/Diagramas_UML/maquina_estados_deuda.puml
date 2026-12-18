@@ -1,0 +1,9 @@
+@startuml
+title Máquina de Estados - Deuda
+[*] --> PENDIENTE : registrarDeuda(monto > 0)
+PENDIENTE --> PARCIAL : aplicarAbono(0 < monto < saldo)
+PENDIENTE --> LIQUIDADA : aplicarAbono(monto == saldo)
+PARCIAL --> PARCIAL : aplicarAbono(0 < monto < saldo)
+PARCIAL --> LIQUIDADA : aplicarAbono(monto == saldo)
+LIQUIDADA --> [*]
+@enduml

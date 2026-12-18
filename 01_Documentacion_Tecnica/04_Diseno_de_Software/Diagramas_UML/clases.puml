@@ -1,0 +1,47 @@
+@startuml
+title Diagrama de Clases - mx.com.cuh.cobros
+skinparam classAttributeIconSize 0
+
+enum EstadoDeuda {
+  PENDIENTE
+  PARCIAL
+  LIQUIDADA
+}
+
+class Deudor {
+  - id: String
+  - nombre: String
+}
+
+class Deuda {
+  - id: String
+  - deudorId: String
+  - concepto: String
+  - montoTotal: BigDecimal
+  - saldoPendiente: BigDecimal
+  - estado: EstadoDeuda
+  + aplicarAbono(abono: Abono): void
+}
+
+class Abono {
+  - id: String
+  - deudaId: String
+  - monto: BigDecimal
+  - nota: String
+  - fecha: LocalDate
+}
+
+interface RepositorioCobros
+class RepositorioCobrosArchivo
+class GestorCobrosService
+class ConsolaCobros
+
+RepositorioCobros <|.. RepositorioCobrosArchivo
+GestorCobrosService --> RepositorioCobros
+GestorCobrosService --> Deudor
+GestorCobrosService --> Deuda
+GestorCobrosService --> Abono
+Deuda *-- Abono
+Deuda --> EstadoDeuda
+ConsolaCobros --> GestorCobrosService
+@enduml

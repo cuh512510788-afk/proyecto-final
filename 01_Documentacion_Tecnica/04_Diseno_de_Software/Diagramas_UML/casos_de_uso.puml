@@ -1,0 +1,17 @@
+@startuml
+title Diagrama de Casos de Uso - GestorCobrosCUH
+left to right direction
+actor "Encargado de cobranza" as Usuario
+
+rectangle "Gestor de Deudas y Abonos" {
+  usecase "CU-01: Registrar deudor" as CU1
+  usecase "CU-02: Registrar deuda" as CU2
+  usecase "CU-03: Registrar abono" as CU3
+  usecase "CU-04: Consultar deudas y saldos" as CU4
+}
+
+Usuario --> CU1
+Usuario --> CU2
+Usuario --> CU3
+Usuario --> CU4
+@enduml
