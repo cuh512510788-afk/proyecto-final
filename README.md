@@ -17,5 +17,4 @@ mvn -B clean verify
 3. Producto de software funcional: `03_Software/`
 4. Manual de usuario: `04_Manual_de_Usuario/Manual_de_Usuario.pdf`
 5. Registro de pruebas, trazabilidad y calidad: `05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx`
-6. Video demostrativo (~3 min, 720p): `06_Video_Demostrativo/Demostracion.mp4` (o Release `v1.0.0`)
-7. Informe individual de colaboración técnica: `07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf`
+6. Informe individual de colaboración técnica: `07_Colaboracion_Tecnica/Informe_de_Colaboracion.pdf`
