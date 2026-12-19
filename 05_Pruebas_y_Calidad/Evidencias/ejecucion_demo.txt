@@ -1,0 +1,105 @@
+EVIDENCIA DE EJECUCION - GestorCobrosCUH v1.0.0
+Fecha: 2026-12-18 | JDK: OpenJDK 21 compilando con --release 17 | Datos: copia de 03_Software/database/datos_iniciales.csv
+Metodo: ejecucion real de mx.com.cuh.cobros.Main con entradas por stdin; las entradas se intercalan tras cada prompt para legibilidad.
+Nota: el repositorio no se modifico; se uso una copia temporal del CSV.
+============================================================
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 4
+
+--- Deudas registradas ---
+C-101 | Deudor: D-001 | Concepto: Equipo de computo | Saldo: $4500.00 | Estado: PENDIENTE
+C-102 | Deudor: D-002 | Concepto: Servicio de mantenimiento | Saldo: $1200.00 | Estado: PARCIAL
+a-001 | Deudor: a-001 | Concepto: libro vaquero | Saldo: $270.00 | Estado: PENDIENTE
+Saldo total pendiente general: $5970.00
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 1
+ID del deudor (ej. D-003): D-003
+Nombre completo: María López
+Deudor registrado: D-003 - María López
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 2
+ID de la deuda (ej. C-103): C-103
+ID del deudor: D-003
+Concepto: Curso de capacitación
+Monto total: 3000
+Deuda registrada con saldo pendiente: $3000.00
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 3
+ID del abono (ej. A-202): A-202
+ID de la deuda: C-103
+Monto del abono: 1200
+Nota (opcional): Primer pago
+Abono aplicado correctamente.
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 4
+
+--- Deudas registradas ---
+C-101 | Deudor: D-001 | Concepto: Equipo de computo | Saldo: $4500.00 | Estado: PENDIENTE
+C-102 | Deudor: D-002 | Concepto: Servicio de mantenimiento | Saldo: $1200.00 | Estado: PARCIAL
+a-001 | Deudor: a-001 | Concepto: libro vaquero | Saldo: $270.00 | Estado: PENDIENTE
+C-103 | Deudor: D-003 | Concepto: Curso de capacitación | Saldo: $1800.00 | Estado: PARCIAL
+Saldo total pendiente general: $7770.00
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 3
+ID del abono (ej. A-202): A-203
+ID de la deuda: C-103
+Monto del abono: 5000
+Nota (opcional): Excedente
+Error de validación: El abono supera el saldo pendiente actual.
+
+=== GESTOR DE DEUDAS Y ABONOS ===
+1. Registrar deudor
+2. Registrar deuda
+3. Registrar abono
+4. Consultar deudas y saldos
+0. Salir
+Elige una opción: 0
+
+--- Contenido final del CSV de la copia de trabajo ---
+# TIPO|ID|DEUDOR_ID|NOMBRE_O_CONCEPTO|MONTO|SALDO_O_FECHA|ESTADO
+DEUDOR|D-001||Carlos Mendez|0.00|2026-12-18|ACTIVO
+DEUDOR|D-002||Lucia Herrera|0.00|2026-12-18|ACTIVO
+DEUDOR|a-001||cesar|0.00|2026-12-18|ACTIVO
+DEUDOR|D-003||María López|0.00|2026-12-18|ACTIVO
+DEUDA|C-101|D-001|Equipo de computo|4500.00|4500.00|PENDIENTE
+DEUDA|C-102|D-002|Servicio de mantenimiento|1800.00|1200.00|PARCIAL
+DEUDA|a-001|a-001|libro vaquero|270.00|270.00|PENDIENTE
+DEUDA|C-103|D-003|Curso de capacitación|3000.00|1800.00|PARCIAL
+ABONO|A-201|C-102|Primer pago en efectivo|600.00|2026-10-12|APLICADO
+ABONO|A-202|C-103|Primer pago|1200.00|2026-12-18|APLICADO

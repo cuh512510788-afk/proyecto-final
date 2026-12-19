@@ -1,0 +1,74 @@
+name: CI/CD GestorCobrosCUH
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback_ref:
+        description: "Etiqueta o commit estable al que se desea revertir (ej. v0.9.0). Vacío = rama actual."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build y pruebas (mvn clean verify)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 03_Software
+    steps:
+      - name: Obtener código (o referencia de rollback)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.rollback_ref || github.ref }}
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+
+      - name: Compilar y ejecutar pruebas unitarias
+        run: mvn -B clean verify
+
+      - name: Publicar reportes de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-surefire
+          path: 03_Software/target/surefire-reports/
+          if-no-files-found: warn
+
+      - name: Publicar JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: gestor-cobros-jar
+          path: 03_Software/target/gestor-cobros-*.jar
+          if-no-files-found: error
+
+  release:
+    name: Release (solo etiquetas v*)
+    needs: build-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar JAR construido
+        uses: actions/download-artifact@v4
+        with:
+          name: gestor-cobros-jar
+          path: dist
+
+      - name: Crear release con el JAR
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
