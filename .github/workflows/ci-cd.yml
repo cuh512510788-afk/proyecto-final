@@ -39,12 +39,24 @@ jobs:
       - name: Compilar y ejecutar pruebas unitarias
         run: mvn -B clean verify
 
+      - name: Resumen de pruebas y cobertura
+        if: always()
+        run: python3 ../.github/scripts/resumen_calidad.py
+
       - name: Publicar reportes de pruebas
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reportes-surefire
           path: 03_Software/target/surefire-reports/
+          if-no-files-found: warn
+
+      - name: Publicar reporte de cobertura (JaCoCo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-cobertura-jacoco
+          path: 03_Software/target/site/jacoco/
           if-no-files-found: warn
 
       - name: Publicar JAR

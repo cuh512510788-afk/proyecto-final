@@ -1,0 +1,10 @@
+# Maven
+target/
+# Clases compiladas y archivos temporales
+*.class
+*.log
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
