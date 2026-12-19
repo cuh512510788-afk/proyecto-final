@@ -52,7 +52,7 @@ Se aplican inyección de dependencias por constructor, el patrón Repositorio (i
 | `RepositorioCobrosArchivo` | 5 | 1 | Funcional |
 
 ## 5. Pruebas y calidad
-La suite JUnit 5 tiene **37 pruebas** en cuatro clases y todas pasan en GitHub Actions (ejecución 50469887731 del pull request 2: 37 ejecutadas, 0 fallos, 0 errores, 0 omitidas). La cobertura medida con JaCoCo en esa ejecución fue de **93,9 % de líneas** (262 de 279) y **84,6 % de ramas** (110 de 130).
+La suite JUnit 5 tiene **38 pruebas** en cinco clases y todas pasan en GitHub Actions (ejecución 50470387583 del pull request 2: 38 ejecutadas, 0 fallos, 0 errores, 0 omitidas, y regla de cobertura cumplida). La cobertura medida con JaCoCo en esa ejecución fue de **95,7 % de líneas** (267 de 279) y **84,6 % de ramas** (110 de 130).
 
 | Paquete | Líneas cubiertas | Ramas cubiertas |
 |---|---|---|
@@ -60,8 +60,8 @@ La suite JUnit 5 tiene **37 pruebas** en cuatro clases y todas pasan en GitHub A
 | `persistencia` | 93,8 % (60/64) | 96,2 % (25/26) |
 | `servicio` | 100 % (48/48) | 81,2 % (13/16) |
 | `ui` | 100 % (65/65) | 100 % (10/10) |
-| Raíz (`Main`) | 0 % (0/6) | sin ramas |
-| **Total** | **93,9 %** (262/279) | **84,6 %** (110/130) |
+| Raíz (`Main`) | 83,3 % (5/6) | sin ramas |
+| **Total** | **95,7 %** (267/279) | **84,6 %** (110/130) |
 
 Las 16 reglas de negocio y los 5 requisitos funcionales tienen al menos una prueba automatizada. Durante la revisión se corrigieron dos defectos: una prueba que comparaba `BigDecimal.ZERO` con `0.00` (el método `equals` distingue la escala) y un saldo total sin deudas que devolvía `0` en lugar de `0.00`. El registro completo de casos, trazabilidad, defectos y observaciones está en `05_Pruebas_y_Calidad/Registro_de_Calidad.xlsx`.
 

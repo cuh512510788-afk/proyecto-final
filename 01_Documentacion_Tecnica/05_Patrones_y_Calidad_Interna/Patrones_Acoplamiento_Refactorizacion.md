@@ -25,6 +25,6 @@ Conclusión: el flujo de dependencias es unidireccional (`ui` → `servicio` →
 - Corrección del saldo total sin deudas: `calcularSaldoTotalPendiente()` parte de `BigDecimal.ZERO.setScale(2)` para devolver siempre `0.00` (antes devolvía `0`). Cubierto por `GestorCobrosServiceTest.saldoTotalSinDeudasDebeSerCeroConDosDecimales`.
 
 ## 4. Oportunidades de mejora identificadas
-- `Main` queda sin pruebas automatizadas (0 de 6 líneas en la medición de cobertura); es el punto de ensamblaje y se verifica con la ejecución manual del manual de usuario.
+- `Main` es el punto de ensamblaje y lo cubre `MainTest` (5 de 6 líneas en la medición de CI).
 - `ConsolaCobros` crea su propio `Scanner(System.in)`; inyectar el flujo de entrada simplificaría las pruebas.
 - El archivo guarda todos los datos en cada cambio; es suficiente para el volumen del proyecto, pero una base de datos sería el siguiente paso si crece (el patrón Repositorio ya lo permite).
