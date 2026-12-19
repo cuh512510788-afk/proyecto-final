@@ -20,3 +20,7 @@ PASS  debeCargarLosAbonosAsociadosAUnaDeuda
 Resultado: 4 pasan, 0 fallan
 
 Causa del defecto: BigDecimal.equals distingue la escala; el saldo persistido es 0.00 (escala 2) y BigDecimal.ZERO es 0 (escala 0).
+
+## Actualizacion posterior (2026-12-18)
+La accion pendiente se cumplio: el workflow CI/CD GestorCobrosCUH (GitHub Actions, ejecucion #1 del pull request #1) ejecuto 'mvn -B clean verify'
+y el paso "Compilar y ejecutar pruebas unitarias" termino con exito. Capturas: github_actions_resumen.png y github_actions_job_build_pruebas.png.
