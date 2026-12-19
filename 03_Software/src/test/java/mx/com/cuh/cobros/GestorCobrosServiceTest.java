@@ -35,7 +35,7 @@ class GestorCobrosServiceTest {
         assertEquals(EstadoDeuda.LIQUIDADA, parcial.getEstado());
 
         GestorCobrosService recargado = new GestorCobrosService(new RepositorioCobrosArchivo(archivoPrueba));
-        assertEquals(BigDecimal.ZERO, recargado.calcularSaldoTotalPendiente());
+        assertEquals(new BigDecimal("0.00"), recargado.calcularSaldoTotalPendiente());
     }
 
     @Test
