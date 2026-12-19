@@ -1,0 +1,12 @@
+sequenceDiagram
+    title Secuencia - Registrar Abono
+    actor Usuario
+    participant ConsolaCobros
+    participant GestorCobrosService
+    participant Deuda
+    participant RepositorioCobrosArchivo
+    Usuario->>ConsolaCobros: Opción 3 (Registrar abono)
+    ConsolaCobros->>GestorCobrosService: registrarAbono(...)
+    GestorCobrosService->>Deuda: aplicarAbono(abono)
+    GestorCobrosService->>RepositorioCobrosArchivo: guardarTodo(...)
+    GestorCobrosService-->>ConsolaCobros: Confirmación
