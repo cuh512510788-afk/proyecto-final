@@ -65,7 +65,7 @@ public class GestorCobrosService {
     }
 
     public BigDecimal calcularSaldoTotalPendiente() {
-        BigDecimal total = BigDecimal.ZERO;
+        BigDecimal total = BigDecimal.ZERO.setScale(2);
         for (Deuda deuda : deudas) {
             total = total.add(deuda.getSaldoPendiente());
         }
